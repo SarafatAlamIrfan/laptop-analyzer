@@ -1,16 +1,42 @@
-# React + Vite
+# Laptop Analyzer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A diagnostic tool for checking second-hand laptops before you buy. It reads the hardware details, looks for signs of a replaced motherboard, and lets you test the keyboard and screen.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Browser scan:** detects CPU cores, approximate RAM, graphics card, display resolution, operating system and battery level when the page loads. Some details depend on what the browser allows.
+- **Deep hardware scan (Windows):** copies a PowerShell command that sends motherboard, BIOS, processor and system details to the app.
+- **Integrity flags:** warns when the motherboard doesn't match the laptop model or Secure Boot is reported as off, and gives a health score out of 100.
+- **Keyboard test:** highlights each letter key as you press it.
+- **Dead pixel test:** fills the screen with solid colours so you can spot dead pixels and backlight bleed.
 
-## React Compiler
+The motherboard check compares model names, so treat a warning as a reason to look closer, not as proof.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+You need [Node.js](https://nodejs.org/) and npm.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/SarafatAlamIrfan/laptop-analyzer.git
+cd laptop-analyzer
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 on the laptop you want to check.
+
+### Run the deep scan
+
+1. Click **Copy Auto-Sync Command** in the app.
+2. Open PowerShell on the same laptop, paste the command and press Enter.
+3. The results appear under **Detected Hardware**.
+
+The deep scan only works with `npm run dev`, because the development server receives the data. It isn't available in a production build. The details go only to the server running on your own computer.
+
+## Built with
+
+React 19, Vite and Tailwind CSS 4.
+
+## Author
+
+**Md. Sarafat Alam Mozumder** · [@SarafatAlamIrfan](https://github.com/SarafatAlamIrfan)
